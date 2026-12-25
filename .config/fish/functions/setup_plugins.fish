@@ -16,6 +16,11 @@ function setup_plugins --description 'Install or update the plugins in fish_plug
         or return $result
     end
 
+    if contains ilancosman/tide (string split @ <$__fish_config_dir/fish_plugins)
+        $fish -c setup_tide
+        or return
+    end
+
     echo
     echo "Plugins installed. Run `exec fish` to load them."
 end
